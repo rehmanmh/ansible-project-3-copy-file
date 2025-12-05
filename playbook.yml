@@ -1,0 +1,23 @@
+---
+- name: Project 3 - Copy a file to /opt/app
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Create /opt/app directory
+      ansible.builtin.file:
+        path: /opt/app
+        state: directory
+        owner: azureuser
+        group: azureuser
+        mode: '0755'
+
+    - name: Copy message.txt to /opt/app/message.txt
+      ansible.builtin.copy:
+        src: files/message.txt
+        dest: /opt/app/message.txt
+        owner: azureuser
+        group: azureuser
+        mode: '0644'
+        backup: yes
